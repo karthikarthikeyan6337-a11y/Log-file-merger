@@ -1,0 +1,67 @@
+import java.util.*;
+
+Class LogEntry {
+    Int timestamp;
+    Int fileIndex;
+    Int elementIndex;
+
+    LogEntry(int timestamp, int fileIndex, int elementIndex) {
+        This.timestamp = timestamp;
+        This.fileIndex = fileIndex;
+        This.elementIndex = elementIndex;
+    }
+}
+
+Public class LogFileMerger {
+
+    Public static List<Integer> mergeLogs(List<List<Integer>> logs) {
+        PriorityQueue<LogEntry> minHeap = new PriorityQueue<>(
+                (a, b) -> a.timestamp – b.timestamp
+        );
+
+        List<Integer> result = new ArrayList<>();
+
+        
+        For (int I = 0; I < logs.size(); i++) {
+            If (!logs.get(i).isEmpty()) {
+                minHeap.add(new LogEntry(logs.get(i).get(0), I, 0));
+            }
+        }
+
+        
+        While (!minHeap.isEmpty()) {
+            LogEntry current = minHeap.poll();
+            Result.add(current.timestamp);
+
+            Int nextIndex = current.elementIndex + 1;
+
+            If (nextIndex < logs.get(current.fileIndex).size()) {
+                minHeap.add(new LogEntry(
+                        logs.get(current.fileIndex).get(nextIndex),
+                        current.fileIndex,
+                        nextIndex
+                ));
+            }
+        }
+
+        Return result;
+    }
+
+    Public static void main(String[] args) {
+        List<List<Integer>> logs = new ArrayList<>();
+
+        Logs.add(Arrays.asList(1, 5, 9));
+        Logs.add(Arrays.asList(2, 6, 10));
+        Logs.add(Arrays.asList(3, 7, 11));
+        Logs.add(Arrays.asList(4, 8, 12));
+        Logs.add(Arrays.asList(0, 13, 14));
+
+        List<Integer> mergedLogs = mergeLogs(logs);
+
+        System.out.println(“Merged Log File:”);
+        For (int log : mergedLogs) {
+            System.out.print(log + “ “);
+        }
+
+    }
+}
